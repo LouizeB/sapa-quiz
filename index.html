@@ -379,24 +379,46 @@ function drawCardAxis(ctx,left,right,a,b,x,y,w,compact){
  if(split>0&&split<w)cardRect(ctx,x+split-2,barY,4,barH,'#fff',null);
  ctx.strokeStyle='#39215b';ctx.lineWidth=3;ctx.strokeRect(x+1.5,barY+1.5,w-3,barH-3);
 }
-function drawCardProfile(ctx,img,r,i,y,duo,t){
- const profile=t.profiles[r.key][0],w=892,x=94,avatarSize=duo?154:244,
-       cardHeight=duo?490:680,profileX=x+avatarSize+34,
-       profileW=x+w-profileX;
- cardRect(ctx,x+5,y+6,w,cardHeight,'#baa0dd',null);
- cardRect(ctx,x,y,w,cardHeight,i===1?'#ffe3ef':'#f1e9ff');
- const pad=24,ax=x+pad,ay=y+pad;
+function wrapCardText(ctx,text,width,font){
+ ctx.font=font;const lines=[];let line='';
+ for(const word of text.split(/\s+/)){
+  const next=line?line+' '+word:word;
+  if(line&&ctx.measureText(next).width>width){lines.push(line);line=word;}else{line=next;}
+ }
+ if(line)lines.push(line);return lines;
+}
+function measureCardProfile(ctx,r,duo,t){
+ const [profile,desc]=t.profiles[r.key],w=892,x=94,pad=24,avatarSize=duo?154:244,
+       profileX=x+avatarSize+34,profileW=x+w-profileX,
+       descOffset=duo?114:128,lineHeight=duo?35:38,
+       descFont=duo?'400 28px Arial,sans-serif':'400 29px Arial,sans-serif',
+       lines=wrapCardText(ctx,desc,profileW-pad*2,descFont),
+       rowOffset=pad+Math.max(avatarSize,descOffset+lines.length*lineHeight)+36,
+       axisGap=duo?116:138,
+       height=Math.max(duo?490:680,rowOffset+axisGap+(duo?68:79)+28);
+ return {profile,desc,w,x,pad,avatarSize,profileX,profileW,descOffset,lineHeight,descFont,lines,rowOffset,axisGap,height};
+}
+function drawCardProfile(ctx,img,r,i,y,duo,t,layout){
+ const {profile,w,x,pad,avatarSize,profileX,profileW,descOffset,lineHeight,descFont,lines,rowOffset,axisGap,height}=layout;
+ cardRect(ctx,x+5,y+6,w,height,'#baa0dd',null);
+ cardRect(ctx,x,y,w,height,i===1?'#ffe3ef':'#f1e9ff');
+ const ax=x+pad,ay=y+pad;
  drawCardAvatar(ctx,img,r.avatar,ax,ay,avatarSize);
- cardText(ctx,duo?fmt(t.playerN,{n:i+1}):t.resultTag,profileX+pad,ay+12,{font:'700 26px "Courier New",monospace',color:'#593080',maxWidth:profileW-pad*2});
- cardFit(ctx,profile,profileX+pad,ay+(duo?61:88),profileW-pad*2,duo?48:58,30,'#2d174c');
- const rowY=ay+avatarSize+(duo?36:48),innerW=w-pad*2;
+ cardText(ctx,duo?fmt(t.playerN,{n:i+1}):t.resultTag,profileX+pad,ay+8,{font:'700 26px "Courier New",monospace',color:'#593080',maxWidth:profileW-pad*2});
+ cardFit(ctx,profile,profileX+pad,ay+53,profileW-pad*2,duo?48:58,30,'#2d174c');
+ lines.forEach((line,j)=>cardText(ctx,line,profileX+pad,ay+descOffset+j*lineHeight,{font:descFont,color:'#493b59'}));
+ const innerW=w-pad*2,rowY=y+rowOffset;
  drawCardAxis(ctx,t.receive,t.give,r.receive,r.give,ax,rowY,innerW,duo);
- drawCardAxis(ctx,t.brat,t.service,r.brat,r.service,ax,rowY+(duo?116:138),innerW,duo);
+ drawCardAxis(ctx,t.brat,t.service,r.brat,r.service,ax,rowY+axisGap,innerW,duo);
 }
 async function composeShareCard(snapshot,t){
  const img=await loadAvatarSheet(),duo=snapshot.length===2,canvas=document.createElement('canvas');
- canvas.width=1080;canvas.height=duo?1410:1080;
+ canvas.width=1080;
  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
+ const layouts=snapshot.map(r=>measureCardProfile(ctx,r,duo,t)),firstY=duo?178:186,
+       secondY=firstY+layouts[0].height+26,
+       footerY=(duo?secondY+layouts[1].height:firstY+layouts[0].height)+49;
+ canvas.height=Math.max(1080,footerY+(duo?178:165));
  ctx.fillStyle='#231831';ctx.fillRect(0,0,canvas.width,canvas.height);
  // Y2K checkerboard border.
  ctx.fillStyle='#302243';for(let y=0;y<canvas.height;y+=36)for(let x=0;x<canvas.width;x+=36)if(((x+y)/36)%2===0)ctx.fillRect(x,y,36,36);
@@ -405,9 +427,8 @@ async function composeShareCard(snapshot,t){
  cardRect(ctx,46,46,988,82,'#482079','#21172e',6);
  cardFit(ctx,'SAPA QUIZ — '+(duo?t.pairLabel:t.result),76,72,900,39,28,'#fff',700);
  cardRect(ctx,46,128,988,16,'#ffc0dc',null);
- if(duo){drawCardProfile(ctx,img,snapshot[0],0,178,true,t);drawCardProfile(ctx,img,snapshot[1],1,694,true,t);}
- else{drawCardProfile(ctx,img,snapshot[0],0,186,false,t);}
- const footerY=duo?1232:915;
+ drawCardProfile(ctx,img,snapshot[0],0,firstY,duo,t,layouts[0]);
+ if(duo)drawCardProfile(ctx,img,snapshot[1],1,secondY,true,t,layouts[1]);
  cardRect(ctx,94,footerY-18,892,3,'#51356f',null);
  cardFit(ctx,t.copyDisclaimer,94,footerY,892,29,22,'#51415f',700);
  cardText(ctx,'sapa-quiz.vercel.app',94,footerY+54,{font:'700 27px "Courier New",monospace',color:'#482079'});
@@ -457,7 +478,7 @@ function showComparison(focus=true){
  page='comparison';const t=T(),[a,b]=results;metadata(t.pairLabel,'2 / 2',t.pairDone);
  screen.innerHTML=`<p class="eyebrow">${t.pairEyebrow}</p><h2>${t.pairTitle}</h2><div class="compare-grid">${results.map((r,i)=>{const [title,desc]=t.profiles[r.key];return `<div class="compare-card"><div class="result-heading">${avatarHTML(r.avatar)}<div><p class="eyebrow">${fmt(t.playerN,{n:i+1})}</p><h3>${title}</h3></div></div><p>${desc}</p>${axisHTML(r)}</div>`;}).join('')}</div><h3>${t.meaning}</h3><p class="intro">${comparisonText(a,b)}</p>${scoreNote()}${sharePanel()}<div class="actions"><button class="btn secondary" id="restart" type="button">${t.restart}</button></div>`;attachResults();if(focus)focusHeading();
 }
-function resultText(){const t=T();return 'SAPA QUIZ — '+t.result+'\n\n'+results.map((r,i)=>(mode==='duo'?fmt(t.playerN,{n:i+1})+': ':'')+t.profiles[r.key][0]+'\n'+t.receive+': '+r.receive+'% | '+t.give+': '+r.give+'%\n'+t.brat+': '+r.brat+'% | '+t.service+': '+r.service+'%').join('\n\n')+'\n\n'+t.copyDisclaimer;}
+function resultText(){const t=T();return 'SAPA QUIZ — '+t.result+'\n\n'+results.map((r,i)=>(mode==='duo'?fmt(t.playerN,{n:i+1})+': ':'')+t.profiles[r.key][0]+'\n'+t.profiles[r.key][1]+'\n\n'+t.receive+': '+r.receive+'% | '+t.give+': '+r.give+'%\n'+t.brat+': '+r.brat+'% | '+t.service+': '+r.service+'%').join('\n\n')+'\n\n'+t.copyDisclaimer;}
 async function copyResults(){
  const text=resultText(),t=T();try{if(!navigator.clipboard||!window.isSecureContext)throw new Error();await navigator.clipboard.writeText(text);byId('statusText').textContent=t.copied;}
  catch(e){let a=byId('copyFallback');if(!a){a=document.createElement('textarea');a.id='copyFallback';a.readOnly=true;a.rows=6;a.style.width='100%';a.style.marginTop='16px';screen.append(a);}a.value=text;a.setAttribute('aria-label',t.copyField);a.focus();a.select();byId('statusText').textContent=t.copyFallback;}
