@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAPA QUIZ .NET — Qual é a tua vibe?</title>
+<meta name="description" content="Quiz de casal sobre preferências na intimidade, com estética de internet dos anos 2000.">
+<style>
+:root{--ink:#171022;--violet:#392078;--purple:#8c60dc;--lav:#e9e0ff;--pink:#ff92c7;--lime:#e0ff59;--cream:#fff9f2;--muted:#6d5b80;--shadow:#211139;--line:#2c1d42}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Verdana,Arial,sans-serif;font-size:14px;background-color:#282044;background-image:repeating-linear-gradient(0deg,#ffffff08 0px,#ffffff08 1px,transparent 1px,transparent 5px),repeating-linear-gradient(90deg,#ffffff05 0px,#ffffff05 1px,transparent 1px,transparent 24px);padding:22px 15px}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,label:has(input:focus-visible){outline:3px solid #ad3cf0;outline-offset:4px}
+button:disabled{cursor:not-allowed;opacity:.5}
+.wrap{max-width:1060px;margin:auto}
+.topline{font-family:'Courier New',monospace;color:#e9d8ff;display:flex;justify-content:space-between;gap:10px;letter-spacing:.08em;font-size:11px;margin:0 0 12px}
+.online{color:var(--lime)}
+.browser{border:2px solid #171021;background:#bdb1d1;box-shadow:6px 6px 0 #110b20,0 0 0 1px #9d8eb4;overflow:hidden}
+.browserbar{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:linear-gradient(90deg,#512f9c,#7f4bd5);color:#fff;border-bottom:2px solid var(--line);font:700 12px 'Courier New',monospace}
+.window-controls{display:flex;gap:4px}
+.window-controls span{height:16px;width:17px;display:grid;place-items:center;border:1px solid #32244b;background:#ded4ed;color:#271a40;box-shadow:inset 1px 1px white;font:700 12px monospace}
+.address{display:flex;gap:7px;align-items:center;border-bottom:2px solid var(--line);padding:7px;background:#ddd6e6;font:11px 'Courier New',monospace}
+.address-code{background:#fff;border:1px solid #7e718e;box-shadow:inset 1px 1px 0 #b5a7bd;padding:5px 8px;flex:1;color:#3d2c5b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.address-tag{font-weight:bold;color:#503284}
+.hero{background:#1e1632;position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;padding:22px 25px 26px;border-bottom:2px solid var(--line);gap:20px;color:#fff}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(45deg,#ad90ff0d 25%,transparent 25%,transparent 75%,#ad90ff0d 75%),linear-gradient(45deg,#ad90ff0d 25%,transparent 25%,transparent 75%,#ad90ff0d 75%);background-size:32px 32px;background-position:0 0,16px 16px;pointer-events:none}
+.brand{position:relative}
+.kicker{font:700 10px 'Courier New',monospace;color:#e0ff59;letter-spacing:.19em;margin:0 0 7px;text-transform:uppercase}
+h1{font-family:Impact,'Arial Black',Haettenschweiler,sans-serif;font-size:clamp(42px,7vw,82px);font-weight:900;line-height:.87;letter-spacing:-.055em;margin:0;color:#fff0ff;text-shadow:3px 3px 0 #8139cd,5px 5px 0 #ff84c6;white-space:nowrap}
+h1 span{color:var(--lime);font-size:.61em;letter-spacing:-.05em;text-shadow:2px 2px 0 #5541b4}
+.tagline{margin:15px 0 0;color:#e8d7ff;font-size:12px}
+.sticker{position:relative;flex-shrink:0;background:var(--lime);color:#261b39;transform:rotate(6deg);padding:11px 15px;border:2px solid #271b39;box-shadow:4px 4px #a67aff;font:800 12px 'Courier New',monospace;text-align:center}
+.sticker b{font-size:22px;display:block;letter-spacing:-.06em}
+.strip{background:#f29fce;border-bottom:2px solid var(--line);padding:7px 18px;display:flex;justify-content:space-between;gap:10px;color:#392046;font:700 10px 'Courier New',monospace;text-transform:uppercase;letter-spacing:.065em}
+.desktop{display:grid;grid-template-columns:210px minmax(0,1fr);gap:12px;padding:12px;background:#d8c8ee}
+.side{display:flex;flex-direction:column;gap:12px}
+.panel{border:2px solid var(--line);background:#f2eaff;box-shadow:3px 3px 0 #a99ac6}
+.panel-title{font:800 11px 'Courier New',monospace;text-transform:uppercase;letter-spacing:.08em;padding:8px 10px;background:#7650b7;color:#fff;border-bottom:2px solid var(--line)}
+.panel-body{padding:12px}
+.avatar{width:100%;height:115px;display:grid;place-items:center;border:1px solid #37264d;background:repeating-linear-gradient(45deg,#eab8fa 0 10px,#d6b6ff 10px 20px);overflow:hidden;position:relative}
+.avatar:before,.avatar:after{content:"";position:absolute;width:85px;height:85px;transform:rotate(45deg);border:2px solid #362454;background:#ff9ac8;box-shadow:3px 3px 0 #7454ae}
+.avatar:before{left:29px;top:37px}
+.avatar:after{left:68px;top:13px;background:var(--lime)}
+.avatar-symbol{z-index:1;position:relative;font-size:53px;font-weight:900;line-height:1;color:#2d174c;text-shadow:2px 2px #fff}
+.profile-name{display:block;margin:10px 0 3px;font-size:13px}
+.small{font-size:11px;line-height:1.6;color:#554368}
+.state{display:flex;justify-content:space-between;gap:6px;margin:7px 0 0;font:700 11px 'Courier New',monospace}
+.dot{width:9px;height:9px;background:#83a62a;border:1px solid #344c15;display:inline-block;margin-right:5px}
+.side ul{list-style:none;margin:0;padding:0;font-size:11px;line-height:1.5}
+.side li{padding:8px 0;border-bottom:1px dashed #b7a6cd}
+.side li:last-child{border:0;padding-bottom:0}
+.side-note{background:#fbf6a6;padding:12px;border:1px solid #76653c;color:#4b3c27;font:11px/1.6 'Courier New',monospace;transform:rotate(-1deg)}
+.game{min-height:454px;border:2px solid var(--line);background:var(--cream);box-shadow:4px 4px 0 #ab9ac7}
+.gamebar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#372069;color:#fff;padding:9px 13px;border-bottom:2px solid var(--line);font:700 11px 'Courier New',monospace;letter-spacing:.06em;text-transform:uppercase}
+.gamebar span:last-child{color:#e4ff69}
+.screen{padding:clamp(18px,4vw,35px)}
+.eyebrow{font:700 11px 'Courier New',monospace;letter-spacing:.09em;color:#6b398d;text-transform:uppercase;margin:0 0 10px}
+h2{font-family:'Arial Black',Verdana,sans-serif;font-size:clamp(25px,4vw,39px);font-weight:900;line-height:1.15;letter-spacing:-1.2px;margin:0 0 12px}
+h3{margin:0 0 8px;font-size:17px;line-height:1.3}
+p{line-height:1.6}
+.intro{max-width:560px;margin:0 0 23px;color:#51455d}
+.mode-label{font-weight:bold;font-size:12px;display:block;margin:0 0 9px}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}
+.mode{background:#eae2ff;border:2px solid #37254d;padding:15px;text-align:left;box-shadow:3px 3px 0 #8a6cbd;min-height:94px;color:#2c1b44}
+.mode strong,.mode span{display:block}
+.mode strong{font-size:17px;margin:0 0 6px}
+.mode span{font-size:11px;line-height:1.5}
+.mode:hover,.mode[aria-pressed=true]{background:#dfed97;box-shadow:3px 3px 0 #4a2c6d}
+.btn{border:2px solid #2f1b48;box-shadow:3px 3px 0 #2f1b48;background:var(--lime);padding:12px 18px;min-height:47px;color:#25123c;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.04em}
+.btn:hover:not(:disabled){background:#cfef30;transform:translate(-1px,-1px);box-shadow:4px 4px 0 #2f1b48}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:none}
+.btn.secondary{background:#eee6ff}
+.btn.secondary:hover:not(:disabled){background:#e2d2ff}
+.btn.pink{background:#ff9bcc}
+.btn.full{width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:20px}
+.legal{font:11px/1.6 'Courier New',monospace;color:#675a73;margin:18px 0 0}
+.progress-meta{display:flex;justify-content:space-between;gap:8px;font:700 11px 'Courier New',monospace;color:#503779;margin:0 0 7px}
+.progress-track{height:14px;background:#e1d5f5;border:2px solid var(--line);box-shadow:inset 1px 1px #9b89be;position:relative;margin:0 0 24px}
+.progress-fill{background:repeating-linear-gradient(135deg,#bde049 0px,#bde049 8px,#e6ff7b 8px,#e6ff7b 16px);height:100%;border-right:1px solid var(--line);transition:width .2s ease}
+.question{margin:0 0 17px;font-size:clamp(21px,3.5vw,32px)}
+.options{display:grid;gap:9px;margin:0;padding:0;border:0}
+.option{display:flex;align-items:center;gap:11px;min-height:56px;padding:12px 13px;border:2px solid #beaadf;background:#fff;color:#302143;cursor:pointer;line-height:1.5;font-size:13px}
+.option:hover{background:#f1eaff;border-color:#7f50c3}
+.option:has(input:checked){background:#efe8ff;border-color:#4b2988;box-shadow:2px 2px 0 #9063c7}
+.option input{width:18px;height:18px;flex-shrink:0;margin:0;accent-color:#6237a8}
+.option-text{flex:1}
+.feedback{color:#5a426d;font-size:11px;line-height:1.5;min-height:18px;margin-top:9px}
+.result-card{border:2px solid #39234e;background:#efe6ff;box-shadow:4px 4px 0 #bb9bde;padding:18px;margin:0 0 18px}
+.result-title{font-size:clamp(25px,4.5vw,38px);overflow-wrap:anywhere;margin:0 0 9px;color:#3d205e}
+.result-card p{font-size:13px;margin:0;color:#4d3d5c}
+.result-tag{font:700 11px/1.4 'Courier New',monospace;background:var(--lime);color:#302041;border:1px solid #46355e;display:inline-block;padding:5px 7px;margin:0 0 10px}
+.axis{margin:15px 0 0}
+.axis-top{display:flex;justify-content:space-between;gap:6px;font-size:11px;font-weight:bold;margin:0 0 7px}
+.axis-track{display:flex;border:2px solid #382551;background:#f2e6f4;height:19px}
+.axis-track div:first-child{background:#e993c9}
+.axis-track div:last-child{background:#b8ceef}
+.axis-caption{display:flex;justify-content:space-between;gap:8px;margin:5px 0 0;color:#5b4c6a;font:11px 'Courier New',monospace}
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.compare-card{padding:14px;border:2px solid #4a3265;background:#f1e6ff;box-shadow:3px 3px 0 #a88acb;min-width:0}
+.compare-card:nth-child(2){background:#ffdeee}
+.compare-card h3{overflow-wrap:anywhere;font-size:15px}
+.compare-card .axis-top,.compare-card .axis-caption{font-size:10px}
+.compare-card p{font-size:12px}
+.note-box{margin-top:18px;padding:13px 14px;background:#fbf2c7;border:1px solid #9c7839;color:#4c391e;font-size:12px;line-height:1.6}
+.statusbar{background:#ddd6e6;border-top:2px solid var(--line);display:flex;justify-content:space-between;padding:8px 10px;font:11px 'Courier New',monospace;color:#443453;gap:10px}
+.footer{margin:17px 0 0;text-align:center;color:#d9c7e9;font:11px/1.6 'Courier New',monospace}
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:700px){body{padding:10px 8px}.desktop{grid-template-columns:1fr;padding:8px}.side{display:none}.hero{padding:23px 17px}.sticker{padding:8px;font-size:10px}.sticker b{font-size:16px}.strip{padding:7px 10px}.topline{font-size:10px}.screen{padding:20px}.game{min-height:430px}}
+@media(max-width:410px){.hero{gap:8px;padding:18px 13px}h1{font-size:39px}.tagline{font-size:10px}.sticker{transform:rotate(3deg);padding:7px}.sticker b{font-size:14px}.strip{font-size:9px;letter-spacing:0}.mode-grid,.compare-grid{grid-template-columns:1fr}.mode{min-height:75px}.actions .btn{flex:1;padding:10px 8px}.screen{padding:15px}.topline{font-size:9px;letter-spacing:0}.statusbar{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline"><span>EST. 2004 // INTERNET SÁFICA</span><span class="online">[ ONLINE ]</span></div>
+  <main class="browser">
+    <div class="browserbar"><span>SAPA QUIZ .NET — Internet</span><div class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></div></div>
+    <div class="address"><span>Endereço</span><span class="address-code">http://www.sapaquiz.net/qual-e-a-tua-vibe</span><span class="address-tag">OFFLINE OK</span></div>
+    <header class="hero">
+      <div class="brand"><p class="kicker">o quiz das sapatonas</p><h1>SAPA QUIZ<span>.NET</span></h1><p class="tagline">Qual é a tua vibe na intimidade?</p></div>
+      <div class="sticker" aria-hidden="true">INTERNET<b>2004</b>EDITION</div>
+    </header>
+    <div class="strip"><span>bratty bottom // service top // versatile</span><span>feito para jogar a dois</span></div>
+    <div class="desktop">
+      <aside class="side" aria-label="Informações do jogo">
+        <div class="panel"><div class="panel-title">Meu perfil</div><div class="panel-body"><div class="avatar" aria-hidden="true"><span class="avatar-symbol">S</span></div><strong class="profile-name" id="profileName">Sapatona anônima</strong><div class="small">Identidade: em investigação.</div><div class="state"><span><span class="dot"></span>Conectada</span><span>2004</span></div></div></div>
+        <div class="panel"><div class="panel-title">Info do quiz</div><div class="panel-body"><ul><li>12 perguntas</li><li>2 dimensões de preferência</li><li>Resultado individual ou em dupla</li><li>Sem cadastro, sem julgamento</li></ul></div></div>
+        <div class="side-note">PS: não tem resposta certa. Só vale aquilo que faz sentido pra ti.</div>
+      </aside>
+      <section class="game" aria-label="Quiz interativo">
+        <div class="gamebar"><span id="gameLabel">Página inicial</span><span id="gameStatus">01 / 01</span></div>
+        <div class="screen" id="screen"></div>
+      </section>
+    </div>
+    <div class="statusbar"><span id="statusText" role="status" aria-live="polite">Pronta para jogar.</span><span>100% offline</span></div>
+  </main>
+  <p class="footer">SAPA QUIZ .NET &copy; 2004 (de mentirinha) — Feito para se conhecer, não para colocar rótulos.</p>
+</div>
+<script>
+'use strict';
+const questions=[
+ {axis:'role',q:'Na intimidade, o que costuma te trazer mais satisfação?',a:[['Receber atenção e prazer.',2],['Proporcionar atenção e prazer.',0],['Dar e receber na mesma medida.',1]]},
+ {axis:'style',q:'Quando vocês estão flertando, qual é o teu jeito?',a:[['Gosto de cuidar, agradar e fazer a outra se sentir especial.',0],['Gosto de provocar e criar uma tensão divertida.',2],['Misturo os dois jeitos, conforme o momento.',1]]},
+ {axis:'role',q:'Se pudesses escolher o foco de um momento íntimo, qual seria?',a:[['A experiência da minha parceira.',0],['A experiência das duas, alternando o foco.',1],['A minha experiência, recebendo atenção.',2]]},
+ {axis:'style',q:'Como tu te sentes quando a tua parceira te provoca de brincadeira?',a:[['Entro no jogo e devolvo a provocação.',2],['Gosto de corresponder e atender ao que ela deseja.',0],['Às vezes devolvo, às vezes correspondo.',1]]},
+ {axis:'role',q:'Qual papel te parece mais natural na intimidade?',a:[['O de proporcionar prazer.',0],['O de receber prazer.',2],['Consigo me encontrar bem nos dois.',1]]},
+ {axis:'style',q:'Qual dessas frases combina mais contigo?',a:[['Sei ser provocadora e também atenciosa.',1],['Adoro fazer a minha parceira sorrir e se sentir mimada.',0],['Adoro brincar, desafiar e me fazer de difícil por diversão.',2]]},
+ {axis:'role',q:'Quando tua parceira pergunta o que tu preferes, tu costumas desejar…',a:[['Que ela tenha o espaço para receber de mim.',0],['Que ela dedique o momento a mim.',2],['Que a gente vá alternando.',1]]},
+ {axis:'style',q:'Qual elogio te deixa mais derretida?',a:[['“Tu sabes exatamente como me fazer sentir especial.”',0],['“Tu és impossível de resistir.”',2],['Os dois mexem comigo de jeitos diferentes.',1]]},
+ {axis:'role',q:'Em momentos íntimos, qual troca te deixa mais à vontade?',a:[['Receber, sem me sentir obrigada a retribuir na mesma hora.',2],['Dar, sem precisar receber na mesma hora.',0],['Alternar naturalmente entre dar e receber.',1]]},
+ {axis:'style',q:'Como tu preferes criar conexão quando bate o desejo?',a:[['Com provocações, piadinhas e um pouco de desafio consentido.',2],['Com atenção, cuidado e gestos que agradem minha parceira.',0],['Com um pouco dos dois.',1]]},
+ {axis:'role',q:'Se esses papéis fossem completamente livres de expectativas, tu escolherias…',a:[['Dar e receber, dependendo do dia.',1],['Mais vezes receber do que dar.',2],['Mais vezes dar do que receber.',0]]},
+ {axis:'style',q:'No teu jeito de viver a intimidade, o que mais se repete?',a:[['O prazer de ser atenciosa e fazer a outra se sentir bem.',0],['O prazer do jogo de provocação e brincadeira.',2],['Os dois, sem um padrão muito definido.',1]]}
+];
+const screen=document.getElementById('screen'), label=document.getElementById('gameLabel'), status=document.getElementById('gameStatus'), statusText=document.getElementById('statusText'), profile=document.getElementById('profileName');
+let mode='solo',player=0,index=0,answers=Array(questions.length).fill(null),results=[];
+const playerName=()=>mode==='duo'?'Jogadora '+(player+1):'Sapatona anônima';
+function metadata(l,s,msg){label.textContent=l;status.textContent=s;statusText.textContent=msg;profile.textContent=playerName();}
+function focusHeading(){const h=screen.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});if(window.innerWidth<700)h.scrollIntoView({block:'nearest'});}}
+function showHome(focus=false){metadata('Página inicial','Início','Pronta para jogar.');screen.innerHTML=`
+<p class="eyebrow">Teste de personalidade</p>
+<h2>Top, bottom ou versátil?</h2>
+<p class="intro">Descobre se a tua vibe é mais provocadora, cuidadora ou uma mistura das duas. Responde com sinceridade e deixa o quiz fazer as contas.</p>
+<span class="mode-label">Como vais jogar?</span>
+<div class="mode-grid" role="group" aria-label="Modo de jogo">
+<button class="mode" data-mode="solo" aria-pressed="${mode==='solo'}"><strong>Solo</strong><span>Descobre o teu perfil.</span></button>
+<button class="mode" data-mode="duo" aria-pressed="${mode==='duo'}"><strong>Em dupla</strong><span>Cada uma responde e vocês comparam no final.</span></button>
+</div>
+<button class="btn full" id="start">Começar o quiz</button>
+<p class="legal">Leva cerca de 3 minutos por pessoa. É uma brincadeira, não um teste psicológico. As respostas ficam neste navegador durante a partida.</p>`;
+screen.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;screen.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
+document.getElementById('start').addEventListener('click',()=>{player=0;index=0;answers=Array(questions.length).fill(null);results=[];showQuestion();});if(focus)focusHeading();}
+function showQuestion(){const q=questions[index],n=index+1;metadata(playerName(),String(n).padStart(2,'0')+' / '+questions.length,'Pergunta '+n+' de '+questions.length+'.');
+screen.innerHTML=`
+<div class="progress-meta"><span>PERGUNTA ${String(n).padStart(2,'0')} DE ${questions.length}</span><span>${Math.round((n-1)/questions.length*100)}% concluído</span></div>
+<div class="progress-track" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="${questions.length}" aria-valuenow="${n-1}"><div class="progress-fill" style="width:${(n-1)/questions.length*100}%"></div></div>
+<h2 class="question" id="questionTitle">${q.q}</h2>
+<fieldset class="options"><legend class="sr-only">Escolhe uma alternativa</legend>${q.a.map((a,i)=>`<label class="option"><input type="radio" name="answer" value="${i}" ${answers[index]===i?'checked':''}><span class="option-text">${a[0]}</span></label>`).join('')}</fieldset>
+<div class="feedback" id="feedback">${answers[index]===null?'Seleciona uma resposta para continuar.':'Resposta selecionada.'}</div>
+<div class="actions"><button class="btn secondary" id="back">${index===0?'Voltar ao início':'Anterior'}</button><button class="btn" id="next" ${answers[index]===null?'disabled':''}>${n===questions.length?'Ver resultado':'Próxima pergunta'} &gt;&gt;</button></div>`;
+screen.querySelectorAll('input[name=answer]').forEach(input=>input.addEventListener('change',()=>{answers[index]=Number(input.value);document.getElementById('next').disabled=false;document.getElementById('feedback').textContent='Resposta selecionada.';}));
+document.getElementById('back').addEventListener('click',()=>{if(index>0){index--;showQuestion();}else if(player===0){showHome(true);}else{showHandoff();}});
+document.getElementById('next').addEventListener('click',()=>{if(answers[index]===null)return;if(index<questions.length-1){index++;showQuestion();}else{results[player]=calculate(answers);if(mode==='duo'&&player===0)showHandoff();else if(mode==='duo')showComparison();else showResult();}});focusHeading();}
+function calculate(items){let role=0,style=0,roleN=0,styleN=0;questions.forEach((q,i)=>{const val=q.a[items[i]][1];if(q.axis==='role'){role+=val;roleN+=2;}else{style+=val;styleN+=2;}});const receive=Math.round(role/roleN*100),give=100-receive,brat=Math.round(style/styleN*100),service=100-brat;const r=receive>=67?'bottom':receive<=33?'top':'versátil';const s=brat>=67?'provocadora':brat<=33?'cuidadora':'mista';
+let title,desc;
+if(r==='bottom'&&s==='provocadora'){title='Bratty bottom';desc='Preferes receber prazer e também curtes um jogo de provocações e brincadeiras. A tua vibe lembra a de uma bottom provocadora.';}
+else if(r==='top'&&s==='cuidadora'){title='Service top';desc='Tendes a gostar mais de proporcionar prazer e demonstrar desejo por meio de cuidado e atenção. A tua vibe lembra a de uma service top.';}
+else if(r==='versátil'){title=s==='provocadora'?'Versátil provocadora':s==='cuidadora'?'Versátil cuidadora':'Versátil de vibe híbrida';desc='Tu pareces gostar tanto de dar quanto de receber prazer. '+(s==='provocadora'?'A provocação brincalhona faz parte do teu jeito.':s==='cuidadora'?'O cuidado e a atenção parecem fazer parte do teu jeito.':'Tens espaço tanto para provocar quanto para cuidar.');}
+else if(r==='bottom'){title=s==='cuidadora'?'Bottom cuidadora':'Bottom de vibe híbrida';desc='Tendes a preferir receber prazer, sem que isso impeça teu próprio jeito de cuidar ou provocar.';}
+else{title=s==='provocadora'?'Top provocadora':'Top de vibe híbrida';desc='Tendes a preferir proporcionar prazer, e teu jeito pode envolver provocações ou mesclar diferentes formas de conexão.';}
+return {receive,give,brat,service,r,s,title,desc,role,style};}
+function axisHTML(r){return `<div class="axis"><div class="axis-top"><span>Receber prazer</span><span>Dar prazer</span></div><div class="axis-track" aria-label="Receber: ${r.receive}%, dar: ${r.give}%"><div style="width:${r.receive}%"></div><div style="width:${r.give}%"></div></div><div class="axis-caption"><span>${r.receive}%</span><span>${r.give}%</span></div></div><div class="axis"><div class="axis-top"><span>Provocar</span><span>Cuidar</span></div><div class="axis-track" aria-label="Provocar: ${r.brat}%, cuidar: ${r.service}%"><div style="width:${r.brat}%"></div><div style="width:${r.service}%"></div></div><div class="axis-caption"><span>${r.brat}%</span><span>${r.service}%</span></div></div>`;}
+const scoringNote='<div class="note-box">Como calculamos: cada pergunta soma 0, 1 ou 2 pontos em uma das duas dimensões. Os percentuais mostram a distribuição das tuas respostas, não certezas sobre quem tu és. Dar/receber e provocar/cuidar são dimensões independentes; não determinam dominância ou submissão.</div>';
+function showHandoff(){metadata('Modo em dupla','1 / 2','Primeira jogadora concluiu.');screen.innerHTML=`<p class="eyebrow">Vez de trocar</p><h2>Passa o teclado, sapatona!</h2><p class="intro">A primeira jogadora terminou. O resultado dela fica escondido até que a segunda responda às 12 perguntas.</p><button class="btn full" id="handoff">Jogadora 2 — começar</button><p class="legal">Cada uma responde sem consultar as alternativas da outra.</p>`;document.getElementById('handoff').addEventListener('click',()=>{player=1;index=0;answers=Array(questions.length).fill(null);showQuestion();});focusHeading();}
+function showResult(){const r=results[0];metadata('Resultado','100%','Resultado calculado.');screen.innerHTML=`<p class="eyebrow">Teu resultado</p><div class="result-card"><span class="result-tag">VIBE DESBLOQUEADA</span><h2 class="result-title">${r.title}</h2><p>${r.desc}</p>${axisHTML(r)}</div>${scoringNote}<div class="actions"><button class="btn secondary" id="restart">Jogar novamente</button><button class="btn pink" id="copy">Copiar resultado</button></div>`;attachResults();focusHeading();}
+function comparisonText(a,b){if((a.r==='bottom'&&b.r==='top')||(a.r==='top'&&b.r==='bottom'))return 'As respostas sugerem preferências complementares entre dar e receber. Conversem sobre o que cada uma gosta, sem transformar isso em obrigação.';if(a.r==='versátil'||b.r==='versátil')return 'Há espaço para alternar entre dar e receber. A combinação pode mudar conforme o momento e os desejos das duas.';return 'Vocês indicaram preferências semelhantes entre dar e receber. Vale conversar sobre como ambas podem ter espaço para o que gostam.';}
+function showComparison(){metadata('Resultados da dupla','2 / 2','Resultados calculados.');const [a,b]=results;screen.innerHTML=`<p class="eyebrow">Resultados em dupla</p><h2>As tuas vibes, lado a lado.</h2><div class="compare-grid">${results.map((r,i)=>`<div class="compare-card"><p class="eyebrow">Jogadora ${i+1}</p><h3>${r.title}</h3><p>${r.desc}</p>${axisHTML(r)}</div>`).join('')}</div><h3>O que isso pode significar?</h3><p class="intro">${comparisonText(a,b)}</p>${scoringNote}<div class="actions"><button class="btn secondary" id="restart">Jogar novamente</button><button class="btn pink" id="copy">Copiar resultados</button></div>`;attachResults();focusHeading();}
+function resultText(){return 'SAPA QUIZ .NET — Resultado\n\n'+results.map((r,i)=>(mode==='duo'?'Jogadora '+(i+1)+': ':'')+r.title+'\nReceber: '+r.receive+'% | Dar: '+r.give+'%\nProvocar: '+r.brat+'% | Cuidar: '+r.service+'%').join('\n\n')+'\n\nQuiz recreativo, sem rótulos definitivos.';}
+async function copyResults(){const text=resultText();try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);}else{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('copy failed');}statusText.textContent='Resultado copiado!';}catch(e){const a=document.createElement('textarea');a.value=text;a.readOnly=true;a.rows=6;a.style.width='100%';a.style.marginTop='16px';a.setAttribute('aria-label','Resultado para copiar');screen.append(a);a.focus();a.select();statusText.textContent='Seleciona e copia o texto manualmente.';}}
+function attachResults(){document.getElementById('restart').addEventListener('click',()=>{player=0;index=0;results=[];answers=Array(questions.length).fill(null);showHome(true);});document.getElementById('copy').addEventListener('click',copyResults);}
+showHome();
+</script>
+</body>
+</html>
